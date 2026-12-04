@@ -126,6 +126,16 @@ $$
 
 At $r=1.5,2,3$ the averages are 63.0%, 65.7% and 69.3%, each computed over the same covariate distribution. The right panel of Figure 02 shows the **unadjusted** probability curve. Its shading gives the pointwise 95% bootstrap interval at each plotted ratio.
 
+### 3.5 Follow one host-cluster bootstrap replicate in the code
+
+Imagine three hosts in one period-ratio group. Host A contributes two pairs with `outer_larger` values [1, 0], B contributes [1], and C contributes [0]. The observed fraction is 2/4. One possible draw with replacement is A, A, B. Both of A's pairs enter twice, B's pair enters once, and C contributes no rows. This draw gives [1, 0, 1, 0, 1] and a fraction of 3/5. The number of host draws stays fixed while the number of pairs changes. Keeping a host's pairs together preserves the dependence that arises when adjacent pairs share a planet.
+
+| Function in `analysis.py` | What happens in each replicate |
+|---|---|
+| `host_draws` | Generates a sequence of host positions. A position can occur more than once. |
+| `describe_tertiles` | Sums the selected hosts' success counts and pair counts within the fixed group. For A, A, B this gives (1 + 1 + 1)/(2 + 2 + 1). The 2.5th and 97.5th percentiles of 1,200 such fractions give the group's error bar. |
+| `estimate_model` | Draws 501 hosts with replacement from the full model sample, gathers their pair rows and refits every coefficient. The adjusted OR of 1.35 comes from the original fit. Its interval [1.13, 1.68] comes from exponentiating the percentile endpoints of the 1,500 refitted `x_gap` coefficients. All 1,500 fits succeeded for each model. |
+
 ## 4. Sensitivity, verification and interpretation
 
 ### 4.1 Which part of the analysis changes in each check?

@@ -1,0 +1,186 @@
+{
+  "source": {
+    "rows": 9564,
+    "stars": 8214,
+    "sha256": "f794853ce580a87c158b1bfd37f48a74fb47b86f6541e0429a7861e1190ed475",
+    "date_retrieved": "2026-11-19T22:13:15.474745+00:00"
+  },
+  "sample": {
+    "confirmed": 2748,
+    "valid_planets": 2746,
+    "pairs": 772,
+    "stars_pairs": 504,
+    "outer_larger": 516,
+    "inner_larger": 249,
+    "radius_ties": 7,
+    "period_ties": 0,
+    "main_pairs": 765,
+    "main_stars": 501,
+    "adjusted_pairs": 765,
+    "adjusted_stars": 501
+  },
+  "model1": {
+    "features": [
+      "intercept",
+      "x_gap"
+    ],
+    "coef": [
+      0.25362791412819163,
+      0.36631379594900304
+    ],
+    "OR": 1.4424077933688817,
+    "ci": [
+      1.2151905157892915,
+      1.7530517688759488
+    ],
+    "bootstrap_valid": 1500,
+    "bootstrap_fail": 0
+  },
+  "model2": {
+    "features": [
+      "intercept",
+      "x_gap",
+      "x_inner",
+      "x_mag",
+      "x_temp"
+    ],
+    "coef": [
+      0.3719706260226122,
+      0.2998816491328172,
+      -0.3932427703970417,
+      0.03866778976952654,
+      0.3771994453281835
+    ],
+    "OR": 1.3496990600688665,
+    "ci": [
+      1.1339351635198662,
+      1.6775575204596276
+    ],
+    "bootstrap_valid": 1500,
+    "bootstrap_fail": 0,
+    "predictions": [
+      {
+        "period_ratio": 1.5,
+        "probability": 0.630422214978077,
+        "lower": 0.5880703457664613,
+        "upper": 0.6686315034425905
+      },
+      {
+        "period_ratio": 2,
+        "probability": 0.6572311222451519,
+        "lower": 0.6261445425419867,
+        "upper": 0.6853836177172045
+      },
+      {
+        "period_ratio": 3,
+        "probability": 0.6934217730548452,
+        "lower": 0.6613239295257979,
+        "upper": 0.724698024540093
+      }
+    ]
+  },
+  "sensitivity": {
+    "main": {
+      "pairs": 765,
+      "stars": 501,
+      "OR": 1.4424077933688817,
+      "outer_larger": 0.6745098039215687
+    },
+    "first_observed_pair_per_star": {
+      "pairs": 500,
+      "stars": 500,
+      "OR": 1.467496447650329,
+      "outer_larger": 0.73
+    },
+    "equal_star_weight": {
+      "pairs": 765,
+      "stars": 501,
+      "OR": 1.4907370874805983,
+      "outer_larger": 0.6835662009314704
+    },
+    "period_ratio_at_most_5": {
+      "pairs": 679,
+      "stars": 439,
+      "OR": 1.3832217032169483,
+      "outer_larger": 0.6568483063328424
+    },
+    "two_valid_confirmed_planets": {
+      "pairs": 316,
+      "stars": 316,
+      "OR": 1.5526292597270144,
+      "outer_larger": 0.6993670886075949
+    },
+    "radius_ties_count_as_not_outer_larger": {
+      "pairs": 772,
+      "stars": 504,
+      "OR": 1.4803915860123724,
+      "outer_larger": 0.6683937823834197
+    },
+    "confirmed_plus_unresolved_candidates": {
+      "pairs": 1083,
+      "stars": 724,
+      "OR": 1.461695430831122,
+      "outer_larger": 0.6740535549399815
+    },
+    "adjusted_matching_temperatures": {
+      "pairs": 759,
+      "stars": 499,
+      "OR": 1.3603178330558514,
+      "outer_larger": 0.6732542819499341
+    },
+    "adjusted_using_outer_temperature": {
+      "pairs": 765,
+      "stars": 501,
+      "OR": 1.350224870249372,
+      "outer_larger": 0.6745098039215687
+    },
+    "quadratic_logistic": {
+      "aic_simple_naive": 953.4403917992067,
+      "aic_quadratic_naive": 954.2972755211126,
+      "coef": [
+        0.4713353531991227,
+        0.06006097582702426,
+        0.07604414151396142
+      ]
+    }
+  },
+  "tertiles": [
+    {
+      "period_tertile": "low",
+      "outer_larger": 154,
+      "n_pairs": 255,
+      "n_stars": 178,
+      "minimum_ratio": 1.03831862343604,
+      "maximum_ratio": 1.829340047631093,
+      "fraction": 0.6039215686274509,
+      "lower": 0.5465587044534413,
+      "upper": 0.6575901676144866,
+      "bootstrap_valid": 1200
+    },
+    {
+      "period_tertile": "middle",
+      "outer_larger": 170,
+      "n_pairs": 255,
+      "n_stars": 202,
+      "minimum_ratio": 1.8293695771825627,
+      "maximum_ratio": 2.602894214296354,
+      "fraction": 0.6666666666666666,
+      "lower": 0.6095525942208179,
+      "upper": 0.7190138270820089,
+      "bootstrap_valid": 1200
+    },
+    {
+      "period_tertile": "high",
+      "outer_larger": 192,
+      "n_pairs": 255,
+      "n_stars": 232,
+      "minimum_ratio": 2.6034344307124075,
+      "maximum_ratio": 81.43974840337513,
+      "fraction": 0.7529411764705882,
+      "lower": 0.7054152187472156,
+      "upper": 0.8024084068105806,
+      "bootstrap_valid": 1200
+    }
+  ],
+  "seed": 20261123
+}

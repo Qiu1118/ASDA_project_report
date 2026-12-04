@@ -1,0 +1,101 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5em}
+
+\title{Orbital Period Ratios and Size Ordering in Kepler Multi-Planet Systems}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+\vspace{-2.5em}
+
+\section{Introduction}
+The \emph{Kepler} mission identified potential planets by observing periodic decreases in stellar brightness. When several planets are detected around the same star, their relative sizes and orbital periods can be studied as properties of a planetary system rather than as isolated measurements. Previous work has examined whether outer planets tend to be larger than their inner neighbors. Ciardi et al.\ found such ordering for some planet pairs, while Weiss et al.\ reported patterns in both sizes and orbital spacings \cite{ciardi2013,weiss2018}.
+
+An observed pattern, however, need not represent the full population of planetary systems. Planets differ in how easily they can be detected, and Zhu argued that detection thresholds can produce apparent size correlations and ordering \cite{zhu2020}. This limitation motivates a carefully restricted question: \emph{among adjacent confirmed Kepler planets, is a larger orbital period ratio associated with a greater likelihood that the outer planet has the larger estimated radius?}
+
+The period ratio describes how different the two orbital periods are, while the size comparison describes their ordering. Considering both quantities allows us to ask whether ordering varies with orbital spacing, rather than only whether outer planets are larger on average. We first describe the observed proportions, then use logistic regression to estimate their relationship with period ratio. Since pairs can belong to the same star, we estimate uncertainty by resampling stars rather than treating every pair as independent. The question was refined after preliminary data exploration, so our analysis is exploratory rather than a preregistered test or an independent validation.
+
+\section{Data and Pair Construction}
+We use the Kepler Objects of Interest (KOI) cumulative table obtained from the NASA Exoplanet Archive \cite{nasa2026}. The local snapshot, retrieved on November 19, 2026, contains 9,564 signals associated with 8,214 host stars. Each record represents a signal, not a complete planetary system. The variables used here are host identifier, disposition, orbital period, inferred planetary radius, stellar effective temperature, and Kepler-band magnitude.
+
+Because the analysis concerns planetary sizes, we retained only the 2,748 signals labeled \texttt{CONFIRMED}; unresolved candidates and false positives were excluded. Two records lacked an eligible positive radius, leaving 2,746 confirmed records with positive periods and radii. Within each host star, we sorted these records by orbital period and paired consecutive planets. The resulting sample contained 772 observed adjacent pairs from 504 stars. Here, ``adjacent'' means adjacent \emph{among the retained records}: an unobserved or unconfirmed planet could lie between them.
+
+For each pair, the shorter-period planet is called \emph{inner} and the longer-period planet \emph{outer}. We define the period ratio as $q=P_{\mathrm{out}}/P_{\mathrm{in}}$. A larger $q$ indicates a larger difference in orbital periods, not a direct measurement of the planets' physical separation. The catalog provides estimated radii rather than error-free measurements. Of the 772 pairs, the outer radius was larger in 516, the inner radius was larger in 249, and the recorded values were equal in seven. Because our outcome is binary, the seven equal-radius pairs were excluded from the main analysis, leaving 765 pairs from 501 stars; their treatment is revisited below.
+
+\section{Exploratory Analysis}
+To see whether the question was supported by the observed data, we divided the 765 pairs into three equally sized groups according to their period ratios. The outer planet was larger in 154 of 255 pairs in the lowest group (60.4\%), 170 of 255 in the middle group (66.7\%), and 192 of 255 in the highest group (75.3\%; Figure~\ref{fig:groups}). This pattern motivates a model using period ratio as a continuous variable: it avoids assuming that the sample-defined group boundaries are meaningful physical thresholds.
+
+The three groups are descriptive, not independent experiments. Their boundaries were chosen from this sample, and the same host can contribute pairs to more than one group. The intervals in Figure~\ref{fig:groups} describe uncertainty for each group separately; their overlap alone is not a test of differences between groups.
+
+\section{Statistical Methods}
+Our outcome has two possible values: for pair $i$, let $Y_i=1$ when the outer planet has the larger estimated radius and $Y_i=0$ otherwise. Logistic regression is appropriate for this binary outcome because it models the probability $p_i=P(Y_i=1)$ while keeping predicted probabilities between zero and one. We first fit a pair-weighted model with period ratio as the only explanatory variable:
+\begin{equation}
+\log\!\left(\frac{p_i}{1-p_i}\right)
+=\beta_0+\beta_1\log_2(q_i).
+\label{eq:model}
+\end{equation}
+The logarithm represents a multiplicative change in $q$ and limits the influence of its long right tail. The base-two scale gives a useful interpretation: $\exp(\beta_1)$ is the modeled odds ratio associated with doubling the period ratio. An odds ratio is not a probability ratio or a percentage-point change.
+
+We then add the inner planet's period, host magnitude, and host temperature to examine whether the association persists after accounting for these available characteristics. Specifically, we add $\log_2(P_{\mathrm{in}}/10)$, magnitude minus 14, and temperature centered at 5,700 K and divided by 1,000. The inner period describes where the pair lies in orbital period, while magnitude and temperature describe the host. These adjustments address only observed variables; they cannot by themselves correct detection bias or establish causality. Both models use all 765 non-tied pairs.
+
+A star with more retained planets contributes more pairs to the main fit. Moreover, pairs from one star can share a planet, so ordinary independent-observation intervals could be misleading. We therefore resampled host stars with replacement, included all eligible pairs for each sampled star, and refitted each model 1,500 times. Percentile bootstrap 95\% intervals summarize sampling uncertainty under this procedure. They do not account for missing planets, radius measurement error, model misspecification, or our data-driven choice of question.
+
+\section{Results}
+Figure~\ref{fig:groups} shows that the fraction with a larger outer planet increased across the three observed period-ratio groups. In the continuous unadjusted model, doubling $q$ was associated with an odds ratio of 1.44 (95\% cluster-bootstrap interval 1.22--1.75). After adding the available covariates, the estimate was 1.35 (1.13--1.68; Table~\ref{tab:models}). Thus, within the adjusted model, a twofold increase in period ratio corresponds to approximately 1.35 times the odds of a larger outer radius when the other included variables are held fixed. This is an association in the observed sample, not a claim that changing an orbit changes a planet's size.
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.78\linewidth,height=2.1in,keepaspectratio]{figures/period_groups.png}
+  \caption{Fraction of pairs whose outer planet has the larger estimated radius, by sample-defined period-ratio tertile. Labels give counts; bars are 95\% percentile intervals from 1,200 within-group host-star bootstrap samples. Groups may share hosts.}
+  \label{fig:groups}
+\end{figure}
+
+\begin{table}[!htbp]
+  \centering
+  \caption{Association with doubling the period ratio in 765 pairs from 501 stars.}
+  \label{tab:models}
+  \begin{tabular}{lcc}
+    \toprule
+    Model & Odds ratio & 95\% bootstrap interval \\
+    \midrule
+    Unadjusted & 1.44 & 1.22--1.75 \\
+    Adjusted & 1.35 & 1.13--1.68 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{Robustness Checks}
+We considered whether the result was dominated by stars contributing several pairs or by unusually large period ratios. The unadjusted odds-ratio estimate was 1.47 when retaining only the shortest-period observed pair per star and 1.49 when giving each star equal total weight, compared with 1.44 in the main analysis. Restricting $q$ to at most 5 gave 1.38. These checks change the analysis population or weighting and report point estimates, not independent replications; the cutoff is not a detection-efficiency correction.
+
+We also examined two data-processing choices. Counting the seven radius ties as ``outer not larger'' gave an estimate of 1.48. Stellar temperature differed between the two KOI records for six pairs; using the outer record or excluding those pairs gave adjusted estimates of 1.35 and 1.36, respectively. These checks show that the observed direction is not driven solely by those choices, although they cannot rule out other sources of bias.
+
+\section{Discussion and Conclusion}
+The positive association is consistent with the descriptive pattern, but alternative explanations remain. A small, long-period planet may be harder to detect or confirm, potentially changing which size orderings enter the catalog. An undetected intermediate planet can also make two observed planets appear adjacent. The nine available fields do not contain the complete detection-efficiency information required to correct these selection processes. Conditioning on confirmed detections can therefore alter the observed relationship even when the model includes host magnitude and temperature.
+
+The bootstrap addresses dependence among recorded pairs, not systematic detection or confirmation bias. Our inference also relies on the specified functional form and pair weighting. Because the question followed preliminary exploration, the reported intervals are exploratory and should not be treated as a confirmatory result.
+
+In this catalog snapshot, adjacent confirmed pairs with larger period ratios show greater modeled odds that the outer planet has the larger estimated radius. Independent data and an explicit treatment of detection efficiency would be needed to assess whether the association generalizes or reflects planetary architecture rather than selection.
+
+\clearpage
+\begin{thebibliography}{9}
+\bibitem{ciardi2013}
+D. R. Ciardi et al. (2013). On the relative sizes of planets within Kepler multiple-candidate systems. \emph{The Astrophysical Journal}, 763, 41. \url{https://doi.org/10.1088/0004-637X/763/1/41}.
+
+\bibitem{weiss2018}
+L. M. Weiss et al. (2018). The California-Kepler Survey V. Peas in a pod: Planets in a Kepler multi-planet system are similar in size and regularly spaced. \emph{The Astronomical Journal}, 155, 48. \url{https://doi.org/10.3847/1538-3881/aa9ff6}.
+
+\bibitem{zhu2020}
+W. Zhu (2020). On the patterns observed in Kepler multi-planet systems. \emph{The Astronomical Journal}. \url{https://doi.org/10.3847/1538-3881/ab7814}.
+
+\bibitem{nasa2026}
+NASA Exoplanet Archive. Kepler Objects of Interest cumulative table and column definitions. Accessed November 19, 2026. Dataset DOI: \url{https://doi.org/10.26133/NEA4}; documentation: \url{https://exoplanetarchive.ipac.caltech.edu/docs/API_kepcandidate_columns.html}.
+\end{thebibliography}
+\end{document}

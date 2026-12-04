@@ -1,0 +1,9 @@
+{
+  "retrieved_utc": "2026-11-19T22:13:15.474745+00:00",
+  "retrieved_timezone_note": "File modification time immediately after download",
+  "endpoint": "https://exoplanetarchive.ipac.caltech.edu/TAP/sync",
+  "query": "SELECT kepid,kepoi_name,koi_disposition,koi_period,koi_depth,koi_duration,koi_prad,koi_steff,koi_kepmag FROM cumulative",
+  "format": "csv",
+  "sha256": "f794853ce580a87c158b1bfd37f48a74fb47b86f6541e0429a7861e1190ed475",
+  "archive_doi": "10.26133/NEA4"
+}
